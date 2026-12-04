@@ -26,9 +26,16 @@
     .gallery-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
     .gallery-item figcaption{padding:15px 18px;font-size:13px;font-weight:700}
     .gallery-step{display:block;margin-bottom:4px;color:var(--accent);font:10px var(--mono);letter-spacing:.08em}
+    .status-note{margin-top:24px;padding:20px 22px;border-left:2px solid var(--accent);background:var(--panel)}
+    .status-note strong{display:block;margin-bottom:6px;font-size:14px}
+    .status-note p{margin:0;color:var(--muted);font-size:13px}
+    .flow-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none;counter-reset:flow}
+    .flow-list li{position:relative;padding:16px 14px;background:var(--panel);border:1px solid var(--line);font-size:13px}
+    .flow-list li:before{counter-increment:flow;content:"0" counter(flow) " /";display:block;margin-bottom:8px;color:var(--accent);font:10px var(--mono)}
+    .flow-note{margin:14px 0 0;color:var(--muted);font-size:13px}
     .back-link{display:inline-block;margin-top:32px;color:var(--accent);font:12px var(--mono)}
     @media(max-width:700px){.feature-grid{grid-template-columns:1fr}}
-    @media(max-width:640px){.detail{padding-top:65px}.story-grid,.gallery{grid-template-columns:1fr;gap:14px}.detail-section{margin-top:48px}}
+    @media(max-width:640px){.detail{padding-top:65px}.story-grid,.gallery{grid-template-columns:1fr;gap:14px}.flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-section{margin-top:48px}}
   </style>
 </head>
 <body>
@@ -39,7 +46,11 @@
   <main class="section-wrap detail">
     <p class="eyebrow">PROJECT / 001 — WEB APP</p>
     <h1>easys<span class="accent">.</span></h1>
-    <p class="detail-lead">食べた料理から摂取した栄養素をAIで分析し、年齢や性別に応じて不足している栄養素をひと目で確認できるアプリです。</p>
+    <p class="detail-lead">食事の栄養バランスを把握しやすくすることを目指して企画したアプリです。以下では、掲載している画面資料で確認できる内容と、公開情報だけでは確認できない実装情報を分けて紹介します。</p>
+    <aside class="status-note" aria-label="公開状況">
+      <strong>公開状況：画面資料を掲載中</strong>
+      <p>このページには操作可能なデモやソースコードは掲載していません。そのため、画面資料から実装済み機能の範囲を確認することはできません。</p>
+    </aside>
 
     <div class="story-grid">
       <section class="detail-panel panel">
@@ -56,28 +67,52 @@
 
     <section class="detail-section" aria-labelledby="features-title">
       <p class="section-tag">03 / FEATURES</p>
-      <h2 class="detail-section-title" id="features-title">Easysでできること<span class="accent">.</span></h2>
+      <h2 class="detail-section-title" id="features-title">企画した機能<span class="accent">.</span></h2>
       <div class="feature-grid">
         <article class="feature-card panel">
           <p class="feature-number">01</p>
           <h3>食べた料理を入力</h3>
-          <p>食べた料理を入力すると、AIが摂取した栄養素を分析します。</p>
+          <p>食べた料理を入力し、料理情報を確認する利用方法を想定しています。</p>
         </article>
         <article class="feature-card panel">
           <p class="feature-number">02</p>
           <h3>不足している栄養素を確認</h3>
-          <p>年齢や性別に応じて、摂取した栄養素と不足している栄養素を確認できます。</p>
+          <p>プロフィールに応じて、摂取した栄養素と目標量を比較する画面を企画しました。</p>
         </article>
         <article class="feature-card panel">
           <p class="feature-number">03</p>
           <h3>幅広い栄養素を表示</h3>
-          <p>できるだけ多くの種類の栄養素を一覧で見られるようにしています。</p>
+          <p>掲載画面では、複数の栄養素を一覧で確認できるデザインを示しています。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="tech-title">
+      <p class="section-tag">04 / TECHNICAL NOTES</p>
+      <h2 class="detail-section-title" id="tech-title">画面から分かる流れと技術情報<span class="accent">.</span></h2>
+      <ol class="flow-list">
+        <li>年齢・性別を登録</li>
+        <li>料理を検索</li>
+        <li>材料と分量を確認</li>
+        <li>栄養素の一覧を表示</li>
+      </ol>
+      <p class="flow-note">これは掲載画面から読み取れる利用イメージです。画面間の実際のデータ処理や連携方法を示すものではありません。</p>
+      <div class="story-grid">
+        <article class="detail-panel panel">
+          <p class="section-tag">TECH STACK</p>
+          <h2>使用技術</h2>
+          <p>このページで確認できる資料には、アプリの実装言語・フレームワーク・外部サービス名が記載されていません。確認できていない技術名は記載していません。</p>
+        </article>
+        <article class="detail-panel panel">
+          <p class="section-tag">AI & NUTRITION DATA</p>
+          <h2>AIと栄養値について</h2>
+          <p>AIへの入力・出力形式、栄養値のデータソース、数値の検証方法は公開情報から確認できません。掲載画面の数値を検証済みの栄養情報として扱わないでください。</p>
         </article>
       </div>
     </section>
 
     <section class="detail-section" aria-labelledby="screens-title">
-      <p class="section-tag">04 / SCREENS</p>
+      <p class="section-tag">05 / SCREENS</p>
       <h2 class="detail-section-title" id="screens-title">アプリの画面<span class="accent">.</span></h2>
       <div class="gallery" aria-label="Easysの画面">
         <figure class="gallery-item">
@@ -100,7 +135,7 @@
     </section>
 
     <section class="detail-section" aria-labelledby="design-title">
-      <p class="section-tag">05 / DESIGN</p>
+      <p class="section-tag">06 / DESIGN</p>
       <h2 class="detail-section-title" id="design-title">工夫したところ<span class="accent">.</span></h2>
       <div class="design-note panel">
         <h3>栄養素を、ひと目で把握できるように。</h3>
@@ -110,12 +145,12 @@
 
     <div class="story-grid">
       <section class="detail-panel panel">
-        <p class="section-tag">06 / CHALLENGE</p>
+        <p class="section-tag">07 / CHALLENGE</p>
         <h2>AI機能の導入</h2>
-        <p>AIをアプリに取り入れることに挑戦しました。利用に制限があるため、今後も試行錯誤しながら改善していきたいです。</p>
+        <p>AIをアプリに取り入れることに挑戦しました。利用には制限があり、AI連携の具体的な実装範囲はこのページでは確認できません。今後、入力・出力や栄養値の根拠を整理して説明する必要があります。</p>
       </section>
       <section class="detail-panel panel">
-        <p class="section-tag">07 / LEARNING</p>
+        <p class="section-tag">08 / LEARNING</p>
         <h2>制作を通して学んだこと</h2>
         <p>一つのアプリを作り上げるには、想像していた以上に多くのことを考える必要があると実感しました。</p>
       </section>
