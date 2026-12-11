@@ -22,9 +22,19 @@
     .note-panel{padding:24px;margin-top:14px}
     .note-panel p{margin:0;color:var(--muted);font-size:14px}
     .note-panel p+p{margin-top:12px}
+    .code-sample{margin:14px 0 0;padding:18px;overflow-x:auto;background:var(--panel2);border:1px solid var(--line);color:var(--text);font:12px/1.8 var(--mono)}
+    .flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .flow-step{padding:16px;background:var(--panel);border:1px solid var(--line)}
+    .flow-step strong{display:block;margin-bottom:6px;color:var(--accent);font:10px var(--mono)}
+    .flow-step span{font-size:12px;color:var(--muted)}
+    .status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+    .status-card{padding:18px}
+    .status-card h3{margin:0 0 6px;font-size:14px}
+    .status-card p{margin:0;color:var(--muted);font-size:12px}
+    .source-note{margin-top:12px;color:var(--muted);font-size:12px}
     .back-link{display:inline-block;margin-top:32px;color:var(--accent);font:12px var(--mono)}
     @media(max-width:700px){.action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.detail{padding-top:65px}.detail-grid,.action-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.detail{padding-top:65px}.detail-grid,.action-grid,.status-grid{grid-template-columns:1fr}.flow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -83,16 +93,16 @@
     </section>
 
     <section class="detail-section" aria-labelledby="implementation-title">
-      <p class="section-tag">03 / WHAT I LEARNED</p>
-      <h2 id="implementation-title">制作で取り組んだこと<span class="accent">.</span></h2>
+      <p class="section-tag">03 / IMPLEMENTATION</p>
+      <h2 id="implementation-title">コードの構成と工夫<span class="accent">.</span></h2>
       <div class="detail-grid">
         <article class="detail-card panel">
           <h3>クラスで状態をまとめる</h3>
-          <p>Petクラスを作り、名前やレベル、経験値、満腹度、元気をひとつにまとめて管理しました。def関数やif文も使っています。</p>
+          <p><code>Pet</code>クラスに名前、レベル、経験値、満腹度、元気を持たせ、食べる・遊ぶ・寝る・状態を更新する処理をメソッドにまとめています。</p>
         </article>
         <article class="detail-card panel">
           <h3>レベルアップの処理</h3>
-          <p>経験値が100に達したときにレベルを上げ、経験値を差し引く処理に苦労しました。何度も実行して動きを確かめました。</p>
+          <p>食事で経験値を10、遊びで20獲得します。100以上になったら100を引いてレベルを1上げます。この処理は食事と遊びの各メソッドにあります。</p>
         </article>
       </div>
       <div class="note-panel panel">
@@ -101,18 +111,47 @@
       </div>
     </section>
 
+    <section class="detail-section" aria-labelledby="flow-title">
+      <p class="section-tag">04 / GAME LOOP</p>
+      <h2 id="flow-title">1ターンの処理<span class="accent">.</span></h2>
+      <div class="flow-steps">
+        <div class="flow-step"><strong>01 / SHOW</strong><span>現在の状態とメニューを表示</span></div>
+        <div class="flow-step"><strong>02 / ACTION</strong><span>選んだ行動をPetに適用</span></div>
+        <div class="flow-step"><strong>03 / UPDATE</strong><span>満腹度と元気をそれぞれ5減らす</span></div>
+        <div class="flow-step"><strong>04 / CHECK</strong><span>どちらかが0ならゲームオーバー</span></div>
+      </div>
+      <div class="status-grid">
+        <article class="status-card panel">
+          <h3>初期値</h3>
+          <p>満腹度と元気は50、レベルは1、経験値は0から開始します。</p>
+        </article>
+        <article class="status-card panel">
+          <h3>上限・下限</h3>
+          <p>満腹度と元気は回復時に100を上限とし、ターン更新時に0未満にならないようにしています。</p>
+        </article>
+        <article class="status-card panel">
+          <h3>遊ぶ条件</h3>
+          <p>元気が10以上のときだけ遊べます。遊ぶと元気を10消費します。</p>
+        </article>
+      </div>
+      <pre class="code-sample"><code>self.food = max(0, self.food - 5)
+self.energy = max(0, self.energy - 5)</code></pre>
+      <p class="source-note">Notebookには、レベルアップ処理を何度も実行して確かめたという記録があります。自動テストコードは公開リポジトリに含まれていません。</p>
+    </section>
+
     <section class="detail-section" aria-labelledby="next-title">
-      <p class="section-tag">04 / NEXT STEP</p>
+      <p class="section-tag">05 / NEXT STEP</p>
       <h2 id="next-title">これからの改善<span class="accent">.</span></h2>
       <div class="note-panel panel">
-        <p>今後はペットの画像を表示したり、レベルアップに合わせて進化したりする機能を追加してみたいです。</p>
+        <p>まずはセーブ・ロードを追加し、ゲームを終了しても状態を続けられるようにしたいです。あわせて、満腹度・元気の上限と下限、遊べる条件、レベルアップを自動テストで確認することを次の課題にしています。</p>
+        <p>その後、ペットの画像表示やレベルアップに合わせた進化も検討しています。</p>
       </div>
     </section>
 
     <section class="detail-section" aria-labelledby="source-title">
-      <p class="section-tag">05 / SOURCE</p>
+      <p class="section-tag">06 / SOURCE</p>
       <h2 id="source-title">コードを見る<span class="accent">.</span></h2>
-      <a class="button button-primary" href="https://github.com/R10k16/pet-raising-game" target="_blank" rel="noopener noreferrer">GitHubでコードを見る <span>↗</span></a>
+      <a class="button button-primary" href="https://github.com/R10k16/pet-raising-game/blob/main/pet-raising-game.ipynb" target="_blank" rel="noopener noreferrer">Notebookのコードを見る <span>↗</span></a>
     </section>
 
     <a class="back-link" href="../index.html#projects">← BACK TO PROJECTS</a>
